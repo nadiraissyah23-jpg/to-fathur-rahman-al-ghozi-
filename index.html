@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu ❤️</title>
+
+<style>
+  /* Mengatur tampilan dasar halaman website */
+  body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    text-align: center;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* Mencegah scrollbar muncul saat efek hati berjatuhan */
+    position: relative;
+  }
+
+  /* Wadah utama konten agar rapi di tengah */
+  .container {
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    max-width: 400px;
+    width: 90%;
+    z-index: 10; /* Memastikan konten berada di atas efek hati */
+    transition: all 0.5s ease;
+  }
+
+  /* Utility class untuk menyembunyikan halaman */
+  .hidden {
+    display: none !important;
+  }
+
+  /* Desain tombol interaktif */
+  button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 10px;
+    background: #ff4d6d;
+    color: white;
+    font-size: 16px;
+    margin: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+  }
+
+  button:hover {
+    background: #e63950;
+    transform: scale(1.05);
+  }
+
+  /* Desain input teks */
+  input[type="text"] {
+    padding: 10px;
+    border: 2px solid #ff4d6d;
+    border-radius: 8px;
+    font-size: 16px;
+    text-align: center;
+    outline: none;
+    width: 80%;
+    margin-bottom: 10px;
+  }
+
+  /* Gaya untuk karakter hati yang bisa diklik di Game 2 */
+  .heart {
+    font-size: 30px;
+    cursor: pointer;
+    position: absolute;
+    user-select: none;
+    transition: transform 0.1s ease;
+  }
+  
+  .heart:active {
+    transform: scale(1.3);
+  }
+
+  #gameArea {
+    border: 2px dashed #ff4d6d;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.6);
+    overflow: hidden;
+  }
+
+  /* CSS Efek Hati Berjatuhan untuk Halaman Ending */
+  .falling-heart {
+    position: absolute;
+    top: -20px;
+    font-size: 20px;
+    animation: fall linear forwards;
+    opacity: 0.8;
+    user-select: none;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(105vh) rotate(360deg);
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3b0f98dc3b.mp3?filename=romantic-110421.mp3" type="audio/mp3">
+</audio>
+
+<div class="container">
+
+  <div id="page1">
+    <h1>Hai Kamu ❤️</h1>
+    <p>Aku punya sesuatu yang ingin aku sampaikan...</p>
+    <button onclick="startExperience()">Lanjut</button>
+  </div>
+
+  <div id="page2" class="hidden">
+    <h2>Maaf ya...</h2>
+    <p>
+      Aku tahu aku banyak salah.  
+      Aku tahu mungkin aku sering bikin kamu kecewa.  
+      Tapi satu hal yang harus kamu tahu...
+    </p>
+    <button onclick="nextPage(3)">Lanjut</button>
+  </div>
+
+  <div id="page3" class="hidden">
+    <h2>Aku Sayang Kamu ❤️</h2>
+    <p>
+      9 bulan ini bukan waktu yang sebentar...  
+      Terima kasih sudah tetap bertahan sejauh ini.  
+    </p>
+    <button onclick="nextPage(4)">Main Game ❤️</button>
+  </div>
+
+  <div id="page4" class="hidden">
+    <h2>Game 1: Tebak Kode Rahasia 🔐</h2>
+    <p>Petunjuk: Tanggal jadian kita (contoh: 1110)</p>
+    <input type="text" id="codeInput" placeholder="Masukkan 4 angka...">
+    <br>
+    <button onclick="checkCode()">Submit</button>
+    <p id="result"></p>
+  </div>
+
+  <div id="page5" class="hidden">
+    <h2>Game 2: Tangkap Hatinya ❤️</h2>
+    <p>Klik semua hati yang muncul!</p>
+    <div id="gameArea" style="height:250px; position:relative;"></div>
+    <p>Skor: <span id="score">0</span> / 10</p>
+    <button onclick="startGame()">Mulai</button>
+    <button id="nextBtnGame2" class="hidden" onclick="nextPage(6)">Lanjut</button>
+  </div>
+
+  <div id="page6" class="hidden">
+    <h2>Untuk Kamu 💖</h2>
+    <p>Terima kasih untuk 9 bulan yang luar biasa ini. Terima kasih sudah sabar menghadapi aku.</p>
+    <p>Aku mungkin bukan yang terbaik, tapi aku selalu berusaha jadi yang terbaik buat kamu.</p>
+    <p>Aku cuma gak mau kehilangan kamu, <strong>FATHUR RAHMAN AL GHOZI</strong>.</p>
+    <button onclick="nextPage(7)">Puzzle Terakhir</button>
+  </div>
+
+  <div id="page7" class="hidden">
+    <h2>Puzzle ❤️</h2>
+    <p>Susun kata ini jadi kalimat yang benar:</p>
+    <p><strong>KAMU - SAYANG - AKU</strong></p>
+    <input type="text" id="puzzleInput" placeholder="Ketik jawabannya...">
+    <br>
+    <button onclick="checkPuzzle()">Jawab</button>
+    <p id="puzzleResult"></p>
+  </div>
+
+  <div id="page8" class="hidden">
+    <h1>Aku Sayang Kamu ❤️</h1>
+    <p>Mau gak kita mulai lagi dari awal, tapi dengan versi kita yang lebih baik?</p>
+    <h2 style="font-size: 50px; margin: 10px 0;">💖</h2>
+  </div>
+
+</div>
+
+<script>
+  // 1. FUNGSI KHUSUS TOMBOL PERTAMA
+  function startExperience() {
+    // Memutar musik setelah interaksi user agar tidak diblokir browser
+    let music = document.getElementById("bgMusic");
+    music.play().catch(error => console.log("Musik diblokir otomatis oleh browser, harus klik lagi."));
+    
+    // Pindah ke halaman 2
+    nextPage(2);
+  }
+
+  // 2. FUNGSI NAVIGASI HALAMAN
+  function nextPage(pageNumber) {
+    document.querySelectorAll(".container > div").forEach(div => div.classList.add("hidden"));
+    document.getElementById("page" + pageNumber).classList.remove("hidden");
+
+    // JIKA mencapai halaman terakhir (Halaman 8), nyalakan efek hati berjatuhan
+    if(pageNumber === 8) {
+      setInterval(createFallingHeart, 300);
+    }
+  }
+
+  // 3. LOGIKA GAME 1: CEK KODE
+  function checkCode() {
+    let code = document.getElementById("codeInput").value;
+    if(code === "1110") {
+      document.getElementById("result").innerHTML = "Benar ❤️ Menyambungkan...";
+      setTimeout(() => nextPage(5), 1200);
+    } else {
+      document.getElementById("result").innerHTML = "Salah 😢 Coba ingat-ingat lagi ya!";
+    }
+  }
+
+  // 4. LOGIKA GAME 2: TANGKAP HATI
+  let score = 0;
+  const totalHearts = 10;
+
+  function startGame() {
+    let area = document.getElementById("gameArea");
+    let nextButton = document.getElementById("nextBtnGame2");
+    
+    area.innerHTML = ""; 
+    score = 0;
+    document.getElementById("score").innerText = score;
+    nextButton.classList.add("hidden"); 
+
+    for(let i = 0; i < totalHearts; i++) {
+      let heart = document.createElement("span");
+      heart.innerHTML = "❤️";
+      heart.className = "heart";
+      
+      // Deteksi batas area agar hati tidak keluar garis kotak
+      heart.style.top = Math.random() * 200 + "px";
+      heart.style.left = Math.random() * (area.clientWidth - 40) + "px";
+
+      heart.onclick = function() {
+        score++;
+        document.getElementById("score").innerText = score;
+        this.remove(); 
+
+        if(score === totalHearts) {
+          nextButton.classList.remove("hidden");
+        }
+      }
+      area.appendChild(heart);
+    }
+  }
+
+  // 5. LOGIKA GAME 3: PUZZLE KATA
+  function checkPuzzle() {
+    let answer = document.getElementById("puzzleInput").value.toLowerCase().trim();
+    
+    if(answer === "aku sayang kamu") {
+      document.getElementById("puzzleResult").innerHTML = "Jawaban benar ❤️";
+      setTimeout(() => nextPage(8), 1200);
+    } else {
+      document.getElementById("puzzleResult").innerHTML = "Susunannya masih salah 😢 Coba lagi ya!";
+    }
+  }
+
+  // 6. LOGIKA EFEK VISUAL: HATI BERJATUHAN (FALLING HEARTS)
+  function createFallingHeart() {
+    const heart = document.createElement("div");
+    // Variasi emoji agar lebih menarik
+    const heartTypes = ["❤️", "💖", "💝", "💕", "🌸"];
+    heart.innerHTML = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+    heart.className = "falling-heart";
+    
+    // Mengatur posisi horizontal acak
+    heart.style.left = Math.random() * 100 + "vw";
+    // Mengatur kecepatan jatuh acak antara 3 sampai 6 detik
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    // Mengatur ukuran acak
+    heart.style.fontSize = Math.random() * 15 + 15 + "px";
+    
+    document.body.appendChild(heart);
+    
+    // Hapus elemen dari dokumen setelah animasi selesai agar memori tidak penuh
+    setTimeout(() => {
+      heart.remove();
+    }, 6000);
+  }
+</script>
+
+</body>
+</html>
